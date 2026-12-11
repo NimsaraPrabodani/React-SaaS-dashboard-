@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   User,
@@ -8,11 +7,14 @@ import {
   Save,
 } from "lucide-react";
 
+import { useTheme } from "../context/ThemeContext";
+
 function Settings() {
+  const { theme, setTheme } = useTheme();
+
   const [settings, setSettings] = useState({
     name: "Nimsara",
     email: "nimsara@example.com",
-    theme: "Light",
     emailNotifications: true,
     securityAlerts: true,
   });
@@ -37,6 +39,7 @@ function Settings() {
 
   return (
     <div className="settings-page">
+
       <div className="page-header">
         <div>
           <h1>Settings</h1>
@@ -45,6 +48,7 @@ function Settings() {
       </div>
 
       <form onSubmit={handleSave}>
+
         <div className="settings-card">
           <div className="settings-section-title">
             <User />
@@ -86,12 +90,11 @@ function Settings() {
           <div className="settings-form-group">
             <label>Theme</label>
             <select
-              name="theme"
-              value={settings.theme}
-              onChange={handleChange}
+              value={theme}
+              onChange={(e) => setTheme(e.target.value)}
             >
-              <option value="Light">Light Mode</option>
-              <option value="Dark">Dark Mode</option>
+              <option value="light">Light Mode</option>
+              <option value="dark">Dark Mode</option>
             </select>
           </div>
         </div>
@@ -161,6 +164,7 @@ function Settings() {
             Save Changes
           </button>
         </div>
+
       </form>
     </div>
   );

@@ -1,17 +1,46 @@
 
-import { Search, Bell, User } from "lucide-react";
+import { Sun, Moon, Bell, User } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
 function Navbar() {
-  return (
-    <header className="navbar">
-      <h2>Dashboard Overview</h2>
+  const { theme, toggleTheme } = useTheme();
 
-      <div className="navbar-actions">
-        <Search size={20} />
-        <Bell size={20} />
-        <User size={20} />
+  return (
+    <nav className="navbar">
+      <div className="navbar-left">
+        <h2>Dashboard</h2>
       </div>
-    </header>
+
+      <div className="navbar-right">
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          title="Toggle theme"
+          aria-label="Toggle theme"
+        >
+          {theme === "light" ? (
+            <Moon size={20} />
+          ) : (
+            <Sun size={20} />
+          )}
+        </button>
+
+        <button
+          className="notification-btn"
+          title="Notifications"
+          aria-label="Notifications"
+        >
+          <Bell size={20} />
+        </button>
+
+        <div className="navbar-profile">
+          <div className="profile-avatar">
+            <User size={19} />
+          </div>
+          <span>Admin</span>
+        </div>
+      </div>
+    </nav>
   );
 }
 

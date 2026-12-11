@@ -12,19 +12,19 @@ function Sidebar() {
       <h2>MyDashboard</h2>
 
       <nav>
-        <NavLink to="/">
+        <NavLink to="/" end>
           <LayoutDashboard size={20} />
-          Dashboard
+          <span>Dashboard</span>
         </NavLink>
 
         <NavLink to="/users">
           <Users size={20} />
-          Users
+          <span>Users</span>
         </NavLink>
 
         <NavLink to="/settings">
           <Settings size={20} />
-          Settings
+          <span>Settings</span>
         </NavLink>
       </nav>
     </aside>
@@ -32,5 +32,3 @@ function Sidebar() {
 }
 
 export default Sidebar;
-
-// this created the dashboard navigation sidebar.
